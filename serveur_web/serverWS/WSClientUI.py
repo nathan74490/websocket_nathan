@@ -370,7 +370,7 @@ class ChatWindow(QtWidgets.QMainWindow):
         self.name_input.setFixedWidth(140)
         header_layout.addWidget(self.name_input)
 
-        default_ctx = Context.prod()
+        default_ctx = Context.dev()
         self.host_input = QtWidgets.QLineEdit(default_ctx.host)
         self.host_input.setPlaceholderText("Host")
         self.host_input.setFixedWidth(160)

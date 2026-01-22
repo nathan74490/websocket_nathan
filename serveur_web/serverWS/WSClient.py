@@ -131,5 +131,5 @@ class WSClient:
 if __name__ == "__main__":
     import sys
     username = sys.argv[1] if len(sys.argv) > 1 else "Client"
-    client = WSClient.prod(username)
+    client = WSClient.dev(username)
     client.connect()

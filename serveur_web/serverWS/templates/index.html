@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard WS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+      <div class="glow glow-3"></div>
+    </div>
+
+    <main class="shell">
+      <header class="topbar" data-animate style="--delay:0ms">
+        <div class="brand">
+          <div class="eyebrow">Tableau de bord WS</div>
+          <h1>Cartographie des echanges</h1>
+          <p>Suivi visuel des connexions et des flux entre clients.</p>
+        </div>
+        <div class="status-card">
+          <div class="status-pill" id="status-pill" data-state="connecting">
+            <span class="status-dot"></span>
+            <span id="status-text">connexion...</span>
+          </div>
+          <div class="status-meta" id="status-meta">ws://{{ ws_host }}:{{ ws_port }}</div>
+        </div>
+      </header>
+
+      <section class="grid">
+        <div class="left">
+          <section class="panel log-panel" data-animate style="--delay:120ms">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Echanges en direct</div>
+                <div class="panel-subtitle">Emetteur -> recepteur (contenu masque)</div>
+              </div>
+              <div class="panel-chip" id="exchange-count">0</div>
+            </div>
+            <div class="exchange-list" id="exchange-list">
+              <div class="exchange-empty">En attente de trafic...</div>
+            </div>
+          </section>
+
+          <section class="panel graph-panel" data-animate style="--delay:220ms">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Carte reseau</div>
+                <div class="panel-subtitle">Serveur au centre, clients en orbite</div>
+              </div>
+              <div class="panel-legend">
+                <span class="legend-item"><span class="legend-dot server"></span>serveur</span>
+                <span class="legend-item"><span class="legend-dot client"></span>client</span>
+              </div>
+            </div>
+            <div class="graph-wrap">
+              <canvas id="network-canvas"></canvas>
+              <div class="graph-tooltip" id="graph-tooltip" aria-hidden="true"></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="panel clients-panel" data-animate style="--delay:180ms">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Clients connectes</div>
+              <div class="panel-subtitle">Mise a jour automatique</div>
+            </div>
+            <div class="panel-chip" id="client-count">0</div>
+          </div>
+          <ul class="client-list" id="client-list"></ul>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
